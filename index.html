@@ -14,7 +14,7 @@
             --text: #e2e2e8;
             --text-muted: #8a8a9a;
             --accent: #ff9d00;
-            --accent-glow: rgba(255, 157, 0, 0.15);
+            --accent-glow: rgba(255, 157, 0, 0.12);
             --radius: 14px;
             --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
         }
@@ -27,7 +27,7 @@
             overflow-x: hidden;
         }
         header {
-            padding: 2rem 5%;
+            padding: 1.5rem 5%;
             border-bottom: 1px solid var(--border);
             display: flex;
             justify-content: space-between;
@@ -37,54 +37,79 @@
             background: rgba(8,8,12,0.85);
             backdrop-filter: blur(12px);
             z-index: 100;
+            gap: 1rem;
         }
-        .logo {
-            font-size: 1.8rem;
-            font-weight: 800;
-            letter-spacing: -0.5px;
-        }
+        .logo { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.5px; }
         .logo span { color: var(--accent); }
-        .tagline { color: var(--text-muted); font-size: 0.9rem; }
-        main {
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 3rem 5%;
-        }
-        .category-section {
-            margin-bottom: 4rem;
-        }
-        .category-header {
-            display: flex;
-            align-items: center;
-            gap: 0.8rem;
-            margin-bottom: 1.5rem;
-        }
-        .category-icon {
-            width: 36px; height: 36px;
+        .search-box {
             background: var(--surface);
             border: 1px solid var(--border);
-            border-radius: 10px;
+            border-radius: 8px;
+            padding: 0.6rem 1rem;
+            color: var(--text);
+            width: 280px;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .search-box:focus { outline: none; border-color: var(--accent); }
+        
+        nav {
+            padding: 1rem 5%;
+            overflow-x: auto;
+            white-space: nowrap;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 0.5rem;
+        }
+        nav::-webkit-scrollbar { height: 4px; }
+        nav::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+        .nav-btn {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+            font-weight: 600;
+        }
+
+        main { max-width: 1200px; margin: 0 auto; padding: 2rem 5%; }
+        .category-section { margin-bottom: 4rem; scroll-margin-top: 100px; }
+        .category-header {
+            display: flex; align-items: center; gap: 0.8rem;
+            margin-bottom: 1.5rem; padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .category-icon {
+            width: 32px; height: 32px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
             display: grid; place-items: center;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
         }
-        .category-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-        }
+        .category-title { font-size: 1.4rem; font-weight: 700; }
+        .category-count { color: var(--text-muted); font-size: 0.85rem; margin-left: auto; }
+
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: 1.2rem;
         }
         .card {
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 1.5rem;
+            padding: 1.4rem;
             transition: all 0.25s ease;
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
+            display: flex; flex-direction: column; gap: 0.8rem;
         }
         .card:hover {
             background: var(--surface-hover);
@@ -92,86 +117,95 @@
             transform: translateY(-3px);
             box-shadow: 0 8px 24px rgba(0,0,0,0.4);
         }
-        .card-title { font-size: 1.15rem; font-weight: 600; }
-        .card-desc {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-            flex-grow: 1;
-        }
+        .card-title { font-size: 1.1rem; font-weight: 600; line-height: 1.3; }
+        .card-desc { color: var(--text-muted); font-size: 0.88rem; flex-grow: 1; }
         .card-meta {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding-top: 0.8rem;
-            border-top: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+            padding-top: 0.8rem; border-top: 1px solid var(--border);
         }
         .file-tag {
             background: rgba(255,157,0,0.1);
             color: var(--accent);
-            padding: 0.25rem 0.6rem;
-            border-radius: 6px;
-            font-size: 0.75rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 5px;
+            font-size: 0.7rem;
             font-family: monospace;
+            text-transform: uppercase;
         }
         .download-btn {
             background: var(--accent);
             color: #000;
             border: none;
-            padding: 0.6rem 1.2rem;
-            border-radius: 8px;
+            padding: 0.5rem 1rem;
+            border-radius: 7px;
             font-weight: 600;
             cursor: pointer;
             text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
+            display: inline-flex; align-items: center; gap: 0.4rem;
+            font-size: 0.85rem;
             transition: all 0.2s;
         }
-        .download-btn:hover {
-            background: #ffb333;
-            transform: scale(1.02);
-        }
+        .download-btn:hover { background: #ffb333; transform: scale(1.03); }
+        .download-btn svg { width: 14px; height: 14px; }
+
         footer {
-            text-align: center;
-            padding: 3rem 5%;
-            color: var(--text-muted);
-            border-top: 1px solid var(--border);
-            font-size: 0.85rem;
+            text-align: center; padding: 3rem 5%;
+            color: var(--text-muted); border-top: 1px solid var(--border);
+            font-size: 0.85rem; margin-top: 2rem;
         }
-        @media (max-width: 600px) {
+        .code-block {
+            background: var(--surface); border: 1px solid var(--border);
+            padding: 0.8rem; border-radius: 8px; margin: 1rem auto;
+            max-width: 600px; font-family: monospace; font-size: 0.8rem;
+            color: var(--accent);
+        }
+        @media (max-width: 700px) {
+            header { flex-direction: column; align-items: stretch; }
+            .search-box { width: 100%; }
             .grid { grid-template-columns: 1fr; }
-            header { flex-direction: column; gap: 0.5rem; text-align: center; }
         }
     </style>
 </head>
 <body>
     <header>
         <div class="logo">wyrm<span>.effects</span></div>
-        <div class="tagline">Premium After Effects Scripts • Free & Open Source</div>
+        <input type="text" class="search-box" placeholder="Search scripts..." id="searchInput">
     </header>
 
+    <nav id="categoryNav">
+        <!-- Nav buttons injected by JS -->
+    </nav>
+
     <main id="app">
-        <!-- Categories will be injected here -->
+        <!-- Categories injected by JS -->
     </main>
 
     <footer>
-        <p>Built for motion designers. Run scripts in AE via <code>File > Scripts > Open Script</code> or UXP Panel.</p>
-        <p style="margin-top:0.5rem; opacity:0.6;">© 2026 wyrm.effects • GitHub Pages</p>
+        <p>Built for motion designers. Run scripts in AE via <code>File > Scripts > Open Script</code> or load via UXP Panel.</p>
+        <div class="code-block">
+            Usage: Download .jsx → Open After Effects → File > Scripts > Open Script → Select file → Run
+        </div>
+        <p style="margin-top:1rem; opacity:0.6;">© 2026 wyrm.effects • Open Source on GitHub</p>
     </footer>
 
     <script>
-        // 📦 STRUCTURE: Add your files here. Folders must exist in the repo.
+        // 📦 COMPLETE LIBRARY DATABASE
         const LIBRARY = [
             {
                 category: "Text Animation",
-                icon: "",
+                icon: "✍️",
                 folder: "text-animation",
                 items: [
-                    { id: "fluid-morph", name: "Fluid Morph Typography", desc: "Letters transform into shapes using path interpolation. Perfect for high-end brand films.", file: "fluid-morph.jsx" },
-                    { id: "kinetic-3d", name: "3D Kinetic Type", desc: "True 3D camera environment with parallax, DOF, and cinematic depth stacking.", file: "kinetic-type-3d.jsx" },
-                    { id: "micro-luxury", name: "Micro-Typography Motion", desc: "Luxury tracking, baseline shifts, and optical alignment with premium easing.", file: "micro-luxury.jsx" },
-                    { id: "staggered-system", name: "Staggered Character System", desc: "Meaning-driven timing hierarchy with weight-aware expression delays.", file: "staggered-system.jsx" },
-                    { id: "matte-reveal", name: "Mask + Matte Reveal", desc: "Cinematic text reveals using animated track mattes and gradient wipes.", file: "matte-reveal.jsx" }
+                    { name: "Fluid Morph Typography", desc: "Letters transform into shapes using path interpolation. Perfect for high-end brand films.", file: "fluid-morph.jsx" },
+                    { name: "3D Kinetic Type", desc: "True 3D camera environment with parallax, DOF, and cinematic depth stacking.", file: "kinetic-type-3d.jsx" },
+                    { name: "Micro-Typography Motion", desc: "Luxury tracking, baseline shifts, and optical alignment with premium easing.", file: "micro-luxury.jsx" },
+                    { name: "Staggered Character System", desc: "Meaning-driven timing hierarchy with weight-aware expression delays.", file: "staggered-system.jsx" },
+                    { name: "Mask + Matte Reveal", desc: "Cinematic text reveals using animated track mattes and gradient wipes.", file: "matte-reveal.jsx" },
+                    { name: "Liquid Distortion", desc: "Gel-like organic text deformation with mesh warp & turbulent flow.", file: "liquid-distortion.jsx" },
+                    { name: "Chromatic Aberration", desc: "RGB split with animated channel offsets for premium glitch/luxury feel.", file: "chromatic-aberration.jsx" },
+                    { name: "Procedural Noise Typography", desc: "Fractal-driven living text that breathes and shifts organically.", file: "procedural-noise.jsx" },
+                    { name: "Glass Morphism Text", desc: "Frosted blur with light refraction simulation (iOS/macOS style).", file: "glass-morphism.jsx" },
+                    { name: "Brutalist Kinetic Cuts", desc: "Aggressive geometric cuts with harsh timing & high contrast.", file: "brutalist-kinetic.jsx" }
                 ]
             },
             {
@@ -179,10 +213,16 @@
                 icon: "🌌",
                 folder: "background-animation",
                 items: [
-                    { id: "aurora-gradient", name: "Aurora Gradient System", desc: "Fluid gradient orbs with slow organic movement, luminosity blending, and glow falloff.", file: "aurora-gradient.jsx" },
-                    { id: "mesh-warp-bg", name: "Mesh Warp Background", desc: "Organic liquid-like gradient movement using CC Mesh Warp displacement points.", file: "mesh-warp-bg.jsx" },
-                    { id: "prismatic-leak", name: "Prismatic Light Leaks", desc: "Soft light burst overlays with animated intensity and cinematic blend modes.", file: "prismatic-leak.jsx" },
-                    { id: "depth-fog", name: "Atmospheric Depth Fog", desc: "Multi-plane gradient fog system creating cinematic perspective without 3D cameras.", file: "depth-fog.jsx" }
+                    { name: "Aurora Gradient System", desc: "Fluid gradient orbs with slow organic movement & luminosity blending.", file: "aurora-gradient.jsx" },
+                    { name: "Mesh Warp Background", desc: "Organic liquid-like gradient movement using CC Mesh Warp displacement.", file: "mesh-warp-background.jsx" },
+                    { name: "Prismatic Light Leaks", desc: "Cinematic film-style light bursts with timed opacity & lens flare.", file: "prismatic-light-leaks.jsx" },
+                    { name: "Atmospheric Depth Fog", desc: "Multi-plane gradient fog system creating cinematic perspective.", file: "atmospheric-depth-fog.jsx" },
+                    { name: "Animated Gradient Arcs", desc: "Curved premium reveals with Trim Paths & soft edge feathering.", file: "animated-gradient-arcs.jsx" },
+                    { name: "Volumetric Light Rays", desc: "God rays using mask expansion, radial blur & glow stacking.", file: "volumetric-light-rays.jsx" },
+                    { name: "Flow Field Noise", desc: "Particle-less organic symmetry with evolving kaleidoscope patterns.", file: "flow-field-noise.jsx" },
+                    { name: "Holographic Iridescent Mesh", desc: "Phase-shifted gradients with wave interference color shifting.", file: "holographic-mesh.jsx" },
+                    { name: "Soft Bokeh Depth Field", desc: "Defocused light orbs with expression-driven parallax & depth blur.", file: "soft-bokeh-depth.jsx" },
+                    { name: "Geometric Kaleidoscope", desc: "Evolving 12-fold symmetry patterns with noise displacement.", file: "geometric-kaleidoscope.jsx" }
                 ]
             },
             {
@@ -190,53 +230,127 @@
                 icon: "🔷",
                 folder: "symbol-animation",
                 items: [
-                    { id: "trim-build", name: "Self-Building Icons", desc: "Stroke animation systems that construct icons using Trim Paths and shape repeaters.", file: "trim-build.jsx" },
-                    { id: "seamless-morph", name: "Seamless Shape Transitions", desc: "Match-cut geometry that transforms symbols into UI elements with motion continuity.", file: "seamless-morph.jsx" },
-                    { id: "grid-snap", name: "Modular Grid Layout", desc: "Apple-style layout animation with perfect alignment snaps and breathing rhythm.", file: "grid-snap.jsx" }
+                    { name: "Elastic Shape Morph", desc: "Square to Circle morph with elastic bounce & overshoot.", file: "elastic-shape-morph.jsx" },
+                    { name: "Liquid Fill Reveal", desc: "Symbol fills with animated liquid noise using track mattes.", file: "liquid-fill-reveal.jsx" },
+                    { name: "Geometric Shatter", desc: "Explodes shape into fragments & magnetically snaps back together.", file: "geometric-shatter.jsx" },
+                    { name: "Tech HUD Spinner", desc: "Kinetic geometry with dashed lines, oscillating trim paths & rotation.", file: "tech-hud-spinner.jsx" },
+                    { name: "Kinetic Icon Bounce", desc: "Premium elastic scale & rotation for UI interactions & micro-animations.", file: "kinetic-icon-bounce.jsx" }
                 ]
             },
             {
-                category: "Premium Transitions",
+                category: "Pics & Image Animation",
+                icon: "🖼️",
+                folder: "pics-animation",
+                items: [
+                    { name: "Premium Roulette", desc: "Perfect circle spin with upright images, smooth ease & controller null.", file: "premium-roulette.jsx" },
+                    { name: "Image Fan Out", desc: "Stacked images spread into a beautiful arc with staggered rotation.", file: "image-fan-out.jsx" },
+                    { name: "Parallax Slide", desc: "Depth slide-in with varying speeds & alternating heights.", file: "parallax-slide.jsx" },
+                    { name: "Mosaic Grid Reveal", desc: "3-column snap grid with pop-in stagger & snappy easing.", file: "mosaic-grid-reveal.jsx" },
+                    { name: "Cinematic Ken Burns", desc: "Slow elegant zoom & pan animation for static photography.", file: "cinematic-ken-burns.jsx" }
+                ]
+            },
+            {
+                category: "Transitions",
                 icon: "✨",
                 folder: "transitions",
                 items: [
-                    { id: "velocity-match", name: "Velocity Match Cut", desc: "Directional flow continuity that carries momentum through scene changes.", file: "velocity-match.jsx" },
-                    { id: "breathing-fade", name: "Opacity + Scale Breathing", desc: "Organic inhale/exhale transitions that feel expensive and intentional.", file: "breathing-fade.jsx" },
-                    { id: "negative-space", name: "Negative Space Reveal", desc: "Minimalist transitions using empty space as an active guiding element.", file: "negative-space.jsx" }
+                    { name: "Velocity Match Cut", desc: "Momentum-driven seamless blend with directional blur & overshoot.", file: "velocity-match-cut.jsx" },
+                    { name: "Glitch Slice Transition", desc: "RGB split + displacement slices for cyberpunk/tech cuts.", file: "glitch-slice-transition.jsx" },
+                    { name: "Liquid Wipe Morph", desc: "Noise-driven organic reveal using turbulent displacement.", file: "liquid-wipe-morph.jsx" },
+                    { name: "Light Sweep Reveal", desc: "Cinematic beam transition with glow stack & lens bloom.", file: "light-sweep-reveal.jsx" },
+                    { name: "Depth Zoom Transition", desc: "Simulated 3D camera fly-through with radial blur falloff.", file: "depth-zoom-transition.jsx" }
+                ]
+            },
+            {
+                category: "Liquid Animation",
+                icon: "🌊",
+                folder: "liquid-animation",
+                items: [
+                    { name: "Liquid Text Morph", desc: "Noise-driven text dissolution & reform with displacement maps.", file: "liquid-text-morph.jsx" },
+                    { name: "Ink Bleed Reveal", desc: "Organic paper-ink spread animation using fractal noise mattes.", file: "ink-bleed-reveal.jsx" },
+                    { name: "Water Ripple Displacement", desc: "Radial noise-driven liquid wave simulation.", file: "water-ripple-displacement.jsx" },
+                    { name: "Liquid Fill Loader", desc: "Wave-driven UI fill animation using sine expressions & trim paths.", file: "liquid-fill-loader.jsx" },
+                    { name: "Molten Metal Flow", desc: "High-viscosity displacement + glow stack + metal color grading.", file: "molten-metal-flow.jsx" },
+                    { name: "Oil Slick Chromatic", desc: "Phase-shifted RGB channels + hue rotation for iridescence.", file: "oil-slick-chromatic.jsx" },
+                    { name: "Liquid Bubble Burst", desc: "8 organic bubbles with float, pop & turbulence simulation.", file: "liquid-bubble-burst.jsx" },
+                    { name: "Dripping Paint Reveal", desc: "Gravity-driven paint flow with uneven fractal edges.", file: "dripping-paint-reveal.jsx" },
+                    { name: "Liquid Glass Refraction", desc: "CC Glass + noise-driven distortion for frosted refraction.", file: "liquid-glass-refraction.jsx" },
+                    { name: "Plasma Liquid Pulse", desc: "High-energy noise flow + glow stack + hue shift pulse.", file: "plasma-liquid-pulse.jsx" }
                 ]
             }
         ];
 
         // 🎨 RENDER ENGINE
         const app = document.getElementById('app');
-        
-        LIBRARY.forEach(cat => {
-            const section = document.createElement('section');
-            section.className = 'category-section';
-            
-            section.innerHTML = `
-                <div class="category-header">
-                    <div class="category-icon">${cat.icon}</div>
-                    <h2 class="category-title">${cat.category}</h2>
-                </div>
-                <div class="grid">
-                    ${cat.items.map(item => `
-                        <div class="card">
-                            <h3 class="card-title">${item.name}</h3>
-                            <p class="card-desc">${item.desc}</p>
-                            <div class="card-meta">
-                                <span class="file-tag">.${item.file.split('.').pop()}</span>
-                                <a href="./${cat.folder}/${item.file}" class="download-btn" download>
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                                    Download
-                                </a>
+        const nav = document.getElementById('categoryNav');
+        const searchInput = document.getElementById('searchInput');
+
+        // Build Navigation
+        nav.innerHTML = LIBRARY.map((cat, i) => 
+            `<button class="nav-btn ${i===0?'active':''}" data-target="${cat.category}">${cat.icon} ${cat.category}</button>`
+        ).join('');
+
+        // Build Categories
+        function renderLibrary(filter = '') {
+            app.innerHTML = '';
+            const lowerFilter = filter.toLowerCase();
+
+            LIBRARY.forEach(cat => {
+                const filteredItems = cat.items.filter(item => 
+                    item.name.toLowerCase().includes(lowerFilter) || 
+                    item.desc.toLowerCase().includes(lowerFilter)
+                );
+                if (filteredItems.length === 0) return;
+
+                const section = document.createElement('section');
+                section.className = 'category-section';
+                section.id = cat.category.replace(/\s+/g, '-').toLowerCase();
+                
+                section.innerHTML = `
+                    <div class="category-header">
+                        <div class="category-icon">${cat.icon}</div>
+                        <h2 class="category-title">${cat.category}</h2>
+                        <span class="category-count">${filteredItems.length} scripts</span>
+                    </div>
+                    <div class="grid">
+                        ${filteredItems.map(item => `
+                            <div class="card">
+                                <h3 class="card-title">${item.name}</h3>
+                                <p class="card-desc">${item.desc}</p>
+                                <div class="card-meta">
+                                    <span class="file-tag">.jsx</span>
+                                    <a href="./${cat.folder}/${item.file}" class="download-btn" download>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                            <polyline points="7 10 12 15 17 10"/>
+                                            <line x1="12" y1="15" x2="12" y2="3"/>
+                                        </svg>
+                                        Download
+                                    </a>
+                                </div>
                             </div>
-                        </div>
-                    `).join('')}
-                </div>
-            `;
-            app.appendChild(section);
+                        `).join('')}
+                    </div>
+                `;
+                app.appendChild(section);
+            });
+        }
+
+        // Search Handler
+        searchInput.addEventListener('input', (e) => renderLibrary(e.target.value));
+
+        // Nav Scroll Handler
+        nav.addEventListener('click', (e) => {
+            if (e.target.classList.contains('nav-btn')) {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                e.target.classList.add('active');
+                const targetId = e.target.dataset.target.replace(/\s+/g, '-').toLowerCase();
+                document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
         });
+
+        // Initial Render
+        renderLibrary();
     </script>
 </body>
 </html>
