@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>wyrm.effects | Premium After Effects Animation Library</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #888888;
+            --accent: #ff9d00;
+            --accent-glow: rgba(255, 157, 0, 0.3);
+            --border: #2a2a2a;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 50, 150, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 157, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(0, 150, 255, 0.1) 0%, transparent 50%);
+            filter: blur(80px);
+            animation: bgPulse 8s ease-in-out infinite;
+        }
+
+        @keyframes bgPulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.1); }
+        }
+
+        /* Header */
+        header {
+            padding: 2rem 5%;
+            border-bottom: 1px solid var(--border);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.8);
+        }
+
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, #ff6b00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        .logo span {
+            color: var(--text-secondary);
+            -webkit-text-fill-color: var(--text-secondary);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .github-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .github-btn:hover {
+            border-color: var(--accent);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 6rem 5%;
+            text-align: center;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+            letter-spacing: -2px;
+        }
+
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent) 0%, #ff6b00 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, #ff6b00 100%);
+            color: #000;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Stats */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 4rem;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--accent);
+            display: block;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        /* Categories Section */
+        .categories {
+            padding: 4rem 5%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-tags {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+
+        .tag {
+            background: var(--bg-secondary);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn-small {
+            padding: 0.6rem 1rem;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+        }
+
+        .btn-small:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-small.primary {
+            background: var(--accent);
+            color: #000;
+            border-color: var(--accent);
+        }
+
+        .btn-small.primary:hover {
+            background: #ff6b00;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 5%;
+            border-top: 1px solid var(--border);
+            margin-top: 6rem;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .stats {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 2rem auto 3rem;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow);
+        }
+
+        .search-input::placeholder {
+            color: var(--text-secondary);
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-animation"></div>
+
+    <header>
+        <nav>
+            <div class="logo">wyrm<span>.effects</span></div>
+            <div class="nav-links">
+                <a href="#categories">Effects</a>
+                <a href="#about">About</a>
+                <a href="https://github.com/yourusername/wyrm.effects" target="_blank" class="github-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                    </svg>
+                    GitHub
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Premium <span class="highlight">After Effects</span> Animation Library</h1>
+        <p>Professional-grade motion graphics scripts and templates. Download, apply, and create stunning animations in seconds.</p>
+        
+        <div class="cta-buttons">
+            <a href="#categories" class="btn btn-primary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="17 8 12 3 7 8"></polyline>
+                    <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                Browse Effects
+            </a>
+            <a href="https://github.com/yourusername/wyrm.effects" target="_blank" class="btn btn-secondary">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+                View on GitHub
+            </a>
+        </div>
+
+        <div class="stats">
+            <div class="stat">
+                <span class="stat-number">50+</span>
+                <div class="stat-label">Premium Effects</div>
+            </div>
+            <div class="stat">
+                <span class="stat-number">12</span>
+                <div class="stat-label">Categories</div>
+            </div>
+            <div class="stat">
+                <span class="stat-number">100%</span>
+                <div class="stat-label">Free & Open Source</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories" id="categories">
+        <div class="section-header">
+            <h2>Animation Categories</h2>
+            <p>Professional motion graphics tools organized by use case</p>
+        </div>
+
+        <div class="search-container">
+            <input type="text" class="search-input" id="searchInput" placeholder="Search effects (e.g., 'typography', 'gradient', 'roulette')...">
+        </div>
+
+        <div class="grid" id="effectsGrid">
+            <!-- Category 1 -->
+            <div class="card" data-tags="text typography morph kinetic">
+                <div class="card-icon">🎬</div>
+                <h3>Text & Typography Animation</h3>
+                <p>Fluid morph typography, 3D kinetic type, micro-typography motion, staggered character systems, and audio-reactive text.</p>
+                <div class="card-tags">
+                    <span class="tag">Morph</span>
+                    <span class="tag">Kinetic Type</span>
+                    <span class="tag">Audio Reactive</span>
+                </div>
+                <div class="card-actions">
+                    <a href="https://github.com/yourusername/wyrm.effects/tree/main/text-typography" class="btn-small primary">Download</a>
+                    <a href="#" class="btn-small">Preview</a>
+                </div>
+            </div>
+
+            <!-- Category 2 -->
+            <div class="card" data-tags="image symbol shape icon parallax">
+                <div class="card-icon">🎨</div>
+                <h3>Image, Symbol & Shape Animation</h3>
+                <p>Parallax depth systems, symbol-to-system animation, seamless transitions, camera-based motion, and grid layouts.</p>
+                <div class="card-tags">
+                    <span class="tag">Parallax</span>
+                    <span class="tag">Icons</span>
+                    <span class="tag">Transitions</span>
+                </div>
+                <div class="card-actions">
+                    <a href="https://github.com/yourusername/wyrm.effects/tree/main/image-shape" class="btn-small primary">Download</a>
+                    <a href="#" class="btn-small">Preview</a>
+                </div>
+            </div>
+
+            <!-- Category 3 -->
+            <div class="card" data-tags="background gradient aurora atmosphere">
+                <div class="card-icon">🌈</div>
+                <h3>Premium Gradient & Aurora Backgrounds</h3>
+                <p>Fluid gradient orbs, aurora borealis effects, prismatic light leaks, volumetric glow systems, and curved gradient arcs.</p>
+                <div class="card-tags">
+                    <span class="tag">Aurora</span>
+                    <span class="tag">Gradients</span>
+                    <span class="tag">Light</span>
+                </div>
+                <div class="card-actions">
+                    <a href="https://github.com/yourusername/wyrm.effects/tree/main/backgrounds" class="btn-small primary">Download</a>
+                    <a href="#" class="btn-small">Preview</a>
+                </div>
+            </div>
+
+            <!-- Category 4 -->
+            <div class="card" data-tags="geometric grid layout precision">
+                <div class="card-icon">📐</div>
+                <h3>Precision Geometric & Grid Systems</h3>
+                <p>Modular grid snap animation, geometric deconstruction, radial layouts, and golden ratio motion paths.</p>
+                <div class="card-tags">
+                    <span class="tag">Grid</span>
+                    <span class="tag">Geometric</span>
+                    <span class="tag">Precision</span>
+                </div>
+                <div class="card-actions">
+                    <a href="https://github.com/yourusername/wyrm.effects/tree/main/geometric" class="btn-small primary">Download</a>
+                    <a href="#" class="btn-small">Preview</a>
+                </div>
+            </div>
+
+            <!-- Category 5 -->
+            <div class="card" data-tags="reveal matte transition cinematic">
+                <div class="card-icon">🌫️</div>
+                <h3>Luxury Reveal & Matte Systems</h3>
+                <p>Gradient wipe reveals, shape-driven track mattes, line drawing reveals, and split-plane transitions.</p>
+                <div class="card-tags">
+                    <span class="tag">Reveal</span>
+                    <span class="tag">Matte</span>
+                    <span class="tag">Cinematic</span>
+                </div>
+                <div class="card-actions">
+                    <a href="https://github.com/yourusername/wyrm.effects/tree/main/reveals" class="btn-small primary">Download</a>
+                    <a href="#" class="btn-small">Preview</a>
+                </div>
+            </div>
+
+            <!-- Category 6 -->
+            <div class="card" data-tags="optical 2.5d parallax illusion">
+                <div class="card-icon">👁️</div>
+                <h3>Optical & Perception Animation</h3>
+                <p>2.5D parallax illusion, moiré patterns, forced perspective scaling, and chromatic aberration motion.</p>
+                <div class="card-tags">
+                    <span class="tag">2.5D</span>
+                    <span class="tag">Parallax</span>
+                    <span class="tag">Optical</span>
+                </div>
+                <div class="card-actions">
+                    <a href="https://github.com/yourusername/wyrm.effects/tree/main/optical" class="btn-small primary">Download</a>
+                    <a href="#" class="btn-small">Preview</a>
+                </div>
+            </div>
+
+            <!-- Category 7 -->
+            <div class="card" data-tags="procedural expression automation">
+                <div class="card-icon">⚡</div>
+                <h3>Procedural & Expression-Driven Motion</h3>
+                <p>Audio-reactive subtle motion, randomized organic drift, delay chain systems, and self-correcting alignment.</p>
+                <div class="card-tags">
+                    <span class="tag">Expressions</span>
+                    <span class="tag">Automation</span>
+                    <span class="tag">Procedural</span>
+                </div>
+                <div class="card-actions">
+                    <a href="https://github.com/yourusername/wyrm.effects/tree/main/procedural" class="btn-small primary">Download</a>
+                    <a href="#" class="btn-small">Preview</a>
+                </div>
+            </div>
+
+            <!-- Category 8 -->
+            <div class="card" data-tags="transition minimal luxury seamless">
+                <div class="card-icon">✨</div>
+                <h3>Minimalist Luxury Transitions</h3>
+                <p>Match cut geometry, directional flow continuity, opacity & scale breathing, and negative space utilization.</p>
+                <div class="card-tags">
+                    <span class="tag">Transitions</span>
+                    <span class="tag">Minimal</span>
+                    <span class="tag">Luxury</span>
+                </div>
+                <div class="card-actions">
+                    <a href="https://github.com/yourusername/wyrm.effects/tree/main/transitions" class="btn-small primary">Download</a>
+                    <a href="#" class="btn-small">Preview</a>
+                </div>
+            </div>
+
+            <!-- Category 9 -->
+            <div class="card" data-tags="roulette wheel circular animation">
+                <div class="card-icon">🎡</div>
+                <h3>Roulette & Circular Animations</h3>
+                <p>Circular image rotation with upright positioning, staggered entry/exit, and smooth showcase rotation.</p>
+                <div class="card-tags">
+                    <span class="tag">Roulette</span>
+                    <span class="tag">Circular</span>
+                    <span class="tag">Showcase</span>
+                </div>
+                <div class="card-actions">
+                    <a href="https://github.com/yourusername/wyrm.effects/tree/main/roulette" class="btn-small primary">Download</a>
+                    <a href="#" class="btn-small">Preview</a>
+                </div>
+            </div>
+
+            <!-- Category 10 -->
+            <div class="card" data-tags="combo signature glass liquid">
+                <div class="card-icon">🔥</div>
+                <h3>Advanced Combo & Signature Styles</h3>
+                <p>Glass + typography motion, liquid identity animation, brutalist kinetic type, and AI-driven morph typography.</p>
+                <div class="card-tags">
+                    <span class="tag">Advanced</span>
+                    <span class="tag">Signature</span>
+                    <span class="tag">Hybrid</span>
+                </div>
+                <div class="card-actions">
+                    <a href="https://github.com/yourusername/wyrm.effects/tree/main/combo-styles" class="btn-small primary">Download</a>
+                    <a href="#" class="btn-small">Preview</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 wyrm.effects | Created for motion designers, by motion designers</p>
+        <p style="margin-top: 0.5rem;">Free & Open Source | <a href="https://github.com/yourusername/wyrm.effects">Contribute on GitHub</a></p>
+    </footer>
+
+    <script>
+        // Search functionality
+        const searchInput = document.getElementById('searchInput');
+        const effectsGrid = document.getElementById('effectsGrid');
+        const cards = effectsGrid.getElementsByClassName('card');
+
+        searchInput.addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            
+            Array.from(cards).forEach(card => {
+                const tags = card.getAttribute('data-tags');
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                
+                if (tags.includes(searchTerm) || title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.style.display = 'block';
+                    card.style.animation = 'fadeIn 0.3s ease';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add fade-in animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fadeIn {
+                from { opacity: 0; transform: translateY(10px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
